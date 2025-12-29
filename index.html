@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>olyabesman - Мастер бровей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        /* === ОСНОВНЫЕ СТИЛИ === */
+        * {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #faf9f7;
+            color: #3a3a3a;
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* === ШАПКА === */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2a2a2a;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #ff6b6b;
+        }
+
+        /* Навигация для десктопа */
+        .nav-desktop {
+            display: none;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #3a3a3a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ff6b6b;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b6b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Бургер-меню */
+        .burger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .burger-line {
+            width: 100%;
+            height: 2px;
+            background: #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        .burger-menu.active .burger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger-menu.active .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-menu.active .burger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Мобильное меню */
+        .nav-mobile {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-mobile.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-mobile-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-mobile-link {
+            color: #3a3a3a;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .nav-mobile-link:hover,
+        .nav-mobile-link.active {
+            color: #ff6b6b;
+        }
+
+        /* === СЕКЦИИ === */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2a2a2a;
+            text-transform: lowercase;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #ff6b6b;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.7;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Секция 1: Главная */
+        #main {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            background: repeating-linear-gradient(90deg, transparent, transparent 49px, #f0f0f0 49px, #f0f0f0 50px);
+        }
+
+        .content-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .text-block {
+            width: 100%;
+            order: 2;
+        }
+
+        .text-block h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #2a2a2a;
+            text-transform: lowercase;
+            border-left: 6px solid #ff6b6b;
+            padding-left: 15px;
+            line-height: 1.2;
+        }
+
+        .text-block h2 {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 25px;
+            font-weight: 400;
+            font-style: italic;
+            border-bottom: 2px dotted #ccc;
+            padding-bottom: 10px;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 35px;
+            line-height: 1.7;
+            text-align: left;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 4px 4px 0 #00000010;
+            border-radius: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .action-btn {
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+            border-radius: 8px;
+            width: 100%;
+            border: none;
+        }
+
+        .main-action {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .main-action:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        .second-action {
+            background: transparent;
+            color: #2a2a2a;
+            border: 2px solid #2a2a2a;
+        }
+
+        .second-action:hover {
+            background: #2a2a2a;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .photo-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            order: 1;
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            background: #fff;
+            padding: 10px;
+            border: 2px solid #2a2a2a;
+            border-radius: 12px;
+            transform: rotate(1deg);
+            transition: transform 0.3s ease;
+            box-shadow: 8px 8px 0 #00000010;
+            overflow: hidden;
+        }
+
+        .personal-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .hand-drawn-circle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px dashed #ff6b6b;
+            border-radius: 50%;
+            top: -20px;
+            right: -20px;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .corner-notes {
+            position: absolute;
+            bottom: -25px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #888;
+            transform: rotate(-2deg);
+            background: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .scroll-text {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Секция 2: Достижения */
+        #achievements {
+            background-color: #2a2a2a;
+            color: #faf9f7;
+        }
+
+        #achievements .section-header h2 {
+            color: #ff6b6b;
+        }
+
+        #achievements .section-description {
+            color: #ccc;
+        }
+
+        .achievements-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .achievement-card {
+            background-color: #3a3a3a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #444;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b6b;
+        }
+
+        .icon-wrapper {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #444;
+        }
+
+        .achievement-icon {
+            font-size: 3.5rem;
+            color: #ff6b6b;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #ff6b6b;
+            border-left: 3px solid #ff6b6b;
+            padding-left: 12px;
+        }
+
+        .card-content p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .achievement-year {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: #2a2a2a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* Секция 3: Технологии */
+        #technologies {
+            background-color: #f0f0e8;
+        }
+
+        .technologies-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .technology-card {
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .technology-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b6b;
+        }
+
+        .tech-icon-wrapper {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #faf9f7;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            color: #ff6b6b;
+        }
+
+        .tech-content {
+            padding: 20px;
+        }
+
+        .tech-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #2a2a2a;
+            border-left: 3px solid #ff6b6b;
+            padding-left: 12px;
+        }
+
+        .tech-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .tech-level {
+            display: inline-block;
+            background-color: #2a2a2a;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Секция 4: Форма обратной связи */
+        #feedback {
+            background-color: #fff;
+        }
+
+        .feedback-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8e8e8;
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2a2a2a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group label i {
+            color: #ff6b6b;
+            width: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-group {
+            padding: 10px 0;
+        }
+
+        .rating-stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .rating-stars input {
+            display: none;
+        }
+
+        .rating-stars label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label,
+        .rating-stars input:checked ~ label {
+            color: #ffd700;
+        }
+
+        .file-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            margin-top: 8px;
+        }
+
+        .file-upload-area:hover {
+            border-color: #ff6b6b;
+            background: #fff5f5;
+        }
+
+        .file-upload-area i {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .file-upload-area p {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        .browse-link {
+            color: #ff6b6b;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .consent-group {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .consent-group input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: #ff6b6b;
+        }
+
+        .form-actions {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        /* Секция 5: Контакты */
+        #contact {
+            background-color: #2a2a2a;
+            color: white;
+        }
+
+        #contact .section-header h2 {
+            color: #ff6b6b;
+        }
+
+        #contact .section-description {
+            color: #ccc;
+        }
+
+        .contact-info {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.2rem;
+        }
+
+        .contact-info a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Кнопка "Наверх" */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #2a2a2a;
+        }
+
+        /* Адаптивность */
+        @media (min-width: 769px) {
+            .burger-menu {
+                display: none;
+            }
+            
+            .nav-desktop {
+                display: block;
+            }
+            
+            .nav-mobile {
+                display: none;
+            }
+            
+            .content-wrapper {
+                flex-direction: row;
+                align-items: center;
+                gap: 60px;
+            }
+            
+            .text-block {
+                order: 1;
+                flex: 1;
+            }
+            
+            .photo-container {
+                order: 2;
+                flex: 0 0 380px;
+                margin-top: 0;
+            }
+            
+            .action-buttons {
+                flex-direction: row;
+            }
+            
+            .action-btn {
+                width: auto;
+            }
+            
+            .achievements-grid,
+            .technologies-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            
+            .form-row {
+                flex-direction: row;
+            }
+            
+            .form-row .form-group {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 20px;
+            }
+            
+            .achievements-grid,
+            .technologies-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .feedback-form-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .achievements-grid,
+            .technologies-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#main" class="logo">
+                <i class="fas fa-eye"></i>
+                <span>olyabesman</span>
+            </a>
+
+            <button class="burger-menu" id="burgerMenu">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+
+            <nav class="nav-desktop">
+                <ul class="nav-list">
+                    <li><a href="#main" class="nav-link active">Главная</a></li>
+                    <li><a href="#achievements" class="nav-link">Достижения</a></li>
+                    <li><a href="#technologies" class="nav-link">Технологии</a></li>
+                    <li><a href="#feedback" class="nav-link">Отзывы</a></li>
+                    <li><a href="#contact" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <nav class="nav-mobile" id="mobileMenu">
+            <ul class="nav-mobile-list">
+                <li><a href="#main" class="nav-mobile-link active">Главная</a></li>
+                <li><a href="#achievements" class="nav-mobile-link">Достижения</a></li>
+                <li><a href="#technologies" class="nav-mobile-link">Технологии</a></li>
+                <li><a href="#feedback" class="nav-mobile-link">Отзывы</a></li>
+                <li><a href="#contact" class="nav-mobile-link">Контакты</a></li>
+                <li><a href="tel:+375296715953" class="nav-mobile-link" style="color: #ff6b6b;">
+                    <i class="fas fa-phone"></i> +375 29 6715953
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Секция 1: Главная -->
+    <section id="main">
+        <div class="content-wrapper">
+            <div class="text-block">
+                <h1>привет! я olyabesman — мастер бровей</h1>
+                <h2>создаю идеальную форму и выразительный взгляд</h2>
+                <div class="description">
+                    Специализируюсь на <span style="color: #ff6b6b; font-weight: bold;">коррекции бровей</span>, 
+                    <span style="color: #ff6b6b; font-weight: bold;">окрашивании хной</span> и 
+                    <span style="color: #ff6b6b; font-weight: bold;">архитектуре бровей</span>. 
+                    Более 2 лет помогаю клиентам подчеркнуть естественную красоту и создавать 
+                    гармоничный образ.
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn main-action" id="achievementsBtn">Мои достижения</button>
+                    <button class="action-btn second-action" id="technologiesBtn">Мои технологии</button>
+                </div>
+            </div>
+
+            <div class="photo-container">
+                <div class="photo-frame">
+                    <!-- ВАША ФОТОГРАФИЯ ЗДЕСЬ -->
+                    <img src="https://i.ibb.co/qFWYZD7N/my-photo-jpg.jpg" 
+                         alt="olyabesman - Мастер бровей" 
+                         class="personal-photo">
+                </div>
+                <div class="hand-drawn-circle"></div>
+                <div class="corner-notes">идеальные брови для вас</div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <a href="#achievements" class="scroll-text">
+                <span>мои достижения</span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Секция 2: Достижения -->
+    <section id="achievements">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>мои достижения</h2>
+                <p class="section-description">
+                    За годы работы я освоила множество техник и получила признание 
+                    от клиентов и коллег.
+                </p>
+            </div>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-award achievement-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Сертифицированный специалист</h3>
+                        <p>
+                            Прошла обучение в ведущей академии бровистики и получила 
+                            международный сертификат мастера-бровиста.
+                        </p>
+                        <span class="achievement-year">2022</span>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-users achievement-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Более 500 довольных клиентов</h3>
+                        <p>
+                            За время работы помогла более чем 500 клиентам обрести 
+                            идеальные брови.
+                        </p>
+                        <span class="achievement-year">2021-2024</span>
+                    </div>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-graduation-cap achievement-icon"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Мастер-классы и обучение</h3>
+                        <p>
+                            Провела 12 мастер-классов по основам бровистики для начинающих 
+                            специалистов.
+                        </p>
+                        <span class="achievement-year">2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 3: Технологии -->
+    <section id="technologies">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>технологии, которыми я владею</h2>
+                <p class="section-description">
+                    В своей работе я использую современные методики и проверенные технологии.
+                </p>
+            </div>
+            
+            <div class="technologies-grid">
+                <div class="technology-card">
+                    <div class="tech-icon-wrapper">
+                        <i class="fas fa-eye tech-icon"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h3>Архитектура бровей</h3>
+                        <p>
+                            Создание индивидуальной формы бровей с учетом анатомии лица, 
+                            пропорций и особенностей роста волос.
+                        </p>
+                        <span class="tech-level">Профессионал</span>
+                    </div>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="tech-icon-wrapper">
+                        <i class="fas fa-leaf tech-icon"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h3>Окрашивание хной и басмой</h3>
+                        <p>
+                            Натуральное окрашивание, которое не только придает цвет, 
+                            но и укрепляет волоски, стимулирует рост.
+                        </p>
+                        <span class="tech-level">Эксперт</span>
+                    </div>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="tech-icon-wrapper">
+                        <i class="fas fa-paint-brush tech-icon"></i>
+                    </div>
+                    <div class="tech-content">
+                        <h3>Ламинирование бровей</h3>
+                        <p>
+                            Процедура, которая позволяет придать бровям ухоженный вид, 
+                            фиксировать волоски в нужном направлении.
+                        </p>
+                        <span class="tech-level">Специалист</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 4: Форма обратной связи -->
+    <section id="feedback">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>оставить отзыв</h2>
+                <p class="section-description">
+                    Поделитесь вашим впечатлением от процедуры. Ваш отзыв поможет другим сделать правильный выбор!
+                </p>
+            </div>
+
+            <div class="feedback-form-container">
+                <form id="feedbackForm" action="https://getform.io/f/aejvlyqb" method="POST" class="feedback-form">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">
+                                <i class="fas fa-user"></i> Ваше имя *
+                            </label>
+                            <input type="text" id="clientName" name="clientName" placeholder="Как к вам обращаться?" required>
+                            <div class="error-message" id="nameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="clientEmail">
+                                <i class="fas fa-envelope"></i> Ваш email *
+                            </label>
+                            <input type="email" id="clientEmail" name="clientEmail" placeholder="example@email.com" required>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">
+                            <i class="fas fa-spa"></i> Какая процедура была выполнена? *
+                        </label>
+                        <select id="serviceType" name="serviceType" required>
+                            <option value="" disabled selected>Выберите процедуру...</option>
+                            <option value="архитектура">Архитектура бровей</option>
+                            <option value="окрашивание">Окрашивание хной/басмой</option>
+                            <option value="ламинирование">Ламинирование бровей</option>
+                            <option value="коррекция">Коррекция (воск/нить)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group rating-group">
+                        <label><i class="fas fa-star"></i> Оцените результат (1-5): *</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="star5" name="rating" value="5" required>
+                            <label for="star5" title="Отлично">★</label>
+                            
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" title="Хорошо">★</label>
+                            
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" title="Нормально">★</label>
+                            
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" title="Плохо">★</label>
+                            
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1" title="Ужасно">★</label>
+                        </div>
+                        <div class="error-message" id="ratingError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackMessage">
+                            <i class="fas fa-comment-dots"></i> Ваш отзыв *
+                        </label>
+                        <textarea id="feedbackMessage" name="feedbackMessage" rows="5" 
+                            placeholder="Расскажите о вашем опыте..." 
+                            required></textarea>
+                        <div class="error-message" id="messageError"></div>
+                    </div>
+
+                    <div class="form-group consent-group">
+                        <input type="checkbox" id="publishConsent" name="publishConsent">
+                        <label for="publishConsent">
+                            Разрешаю опубликовать этот отзыв на сайте
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="action-btn main-action" style="width: auto; padding: 16px 40px;">
+                            Отправить отзыв
+                        </button>
+                    </div>
+
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 5: Контакты -->
+    <section id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>контакты</h2>
+                <p class="section-description">
+                    Свяжитесь со мной для консультации или записи на процедуру
+                </p>
+            </div>
+            <div class="contact-info">
+                <p style="margin-bottom: 20px; font-size: 1.3rem;">
+                    Телефон: <a href="tel:+375296715953">+375 29 6715953</a>
+                </p>
+                <p>Работаю по предварительной записи</p>
+                <p style="margin-top: 30px; font-size: 1rem; color: #ccc;">
+                    Для связи также можно использовать форму обратной связи
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кнопка "Наверх" -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            console.log('Сайт загружен с jQuery');
+
+            // 1. Бургер-меню
+            $('#burgerMenu').click(function() {
+                $(this).toggleClass('active');
+                $('#mobileMenu').toggleClass('active');
+            });
+
+            // 2. Закрытие меню при клике на ссылку
+            $('.nav-mobile-link').click(function() {
+                $('#burgerMenu').removeClass('active');
+                $('#mobileMenu').removeClass('active');
+            });
+
+            // 3. Плавная прокрутка
+            $('a[href^="#"]').click(function(e) {
+                e.preventDefault();
+                const target = $(this).attr('href');
+                
+                if (target !== '#') {
+                    $('html, body').animate({
+                        scrollTop: $(target).offset().top - 80
+                    }, 800);
+                    
+                    // Обновление активной ссылки
+                    $('.nav-link, .nav-mobile-link').removeClass('active');
+                    $(this).addClass('active');
+                    
+                    // Закрытие мобильного меню
+                    $('#burgerMenu').removeClass('active');
+                    $('#mobileMenu').removeClass('active');
+                }
+            });
+
+            // 4. Кнопки в главной секции
+            $('#achievementsBtn').click(function() {
+                $('html, body').animate({
+                    scrollTop: $('#achievements').offset().top - 80
+                }, 800);
+            });
+
+            $('#technologiesBtn').click(function() {
+                $('html, body').animate({
+                    scrollTop: $('#technologies').offset().top - 80
+                }, 800);
+            });
+
+            // 5. Кнопка "Наверх"
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 300) {
+                    $('#backToTop').addClass('visible');
+                } else {
+                    $('#backToTop').removeClass('visible');
+                }
+            });
+
+            $('#backToTop').click(function() {
+                $('html, body').animate({ scrollTop: 0 }, 800);
+            });
+
+            // 6. Форма обратной связи
+            $('#feedbackForm').submit(function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Очистка ошибок
+                $('.error-message').hide();
+                
+                // Проверка имени
+                const name = $('#clientName').val().trim();
+                if (name.length < 2) {
+                    $('#nameError').text('Имя должно содержать минимум 2 символа').show();
+                    isValid = false;
+                }
+                
+                // Проверка email
+                const email = $('#clientEmail').val().trim();
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    $('#emailError').text('Пожалуйста, введите корректный email').show();
+                    isValid = false;
+                }
+                
+                // Проверка рейтинга
+                if (!$('input[name="rating"]:checked').length) {
+                    $('#ratingError').text('Пожалуйста, оцените процедуру').show();
+                    isValid = false;
+                }
+                
+                // Проверка сообщения
+                const message = $('#feedbackMessage').val().trim();
+                if (message.length < 10) {
+                    $('#messageError').text('Отзыв должен содержать минимум 10 символов').show();
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // Отправка формы
+                const formData = $(this).serialize();
+                
+                $.ajax({
+                    url: 'https://getform.io/f/aejvlyqb',
+                    method: 'POST',
+                    data: formData,
+                    success: function() {
+                        $('#formMessage')
+                            .removeClass('error')
+                            .addClass('success')
+                            .text('Спасибо! Ваш отзыв успешно отправлен.')
+                            .show();
+                        
+                        $('#feedbackForm')[0].reset();
+                    },
+                    error: function() {
+                        $('#formMessage')
+                            .removeClass('success')
+                            .addClass('error')
+                            .text('Ошибка отправки. Пожалуйста, попробуйте еще раз.')
+                            .show();
+                    }
+                });
+            });
+
+            // 7. Активное состояние навигации при скролле
+            $(window).scroll(function() {
+                const scrollPos = $(document).scrollTop() + 100;
+                
+                $('.nav-link, .nav-mobile-link').each(function() {
+                    const currLink = $(this);
+                    const refElement = $(currLink.attr('href'));
+                    
+                    if (refElement.length && refElement.position().top <= scrollPos && 
+                        refElement.position().top + refElement.height() > scrollPos) {
+                        $('.nav-link, .nav-mobile-link').removeClass('active');
+                        currLink.addClass('active');
+                    }
+                });
+            });
+
+            // 8. Эффекты для карточек
+            $('.achievement-card, .technology-card').hover(
+                function() {
+                    $(this).css('transform', 'translateY(-5px)');
+                },
+                function() {
+                    $(this).css('transform', 'translateY(0)');
+                }
+            );
+
+            console.log('Все скрипты инициализированы');
+        });
+    </script>
+</body>
+</html>
